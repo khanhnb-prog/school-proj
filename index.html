@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ứng dụng web hỗ trợ học tập Hóa học THCS: cân bằng phương trình, phòng thí nghiệm ảo 2D và chuỗi phản ứng.">
+  <title>Hóa học THCS – Học tập tương tác</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+            <path d="M19 6h10M21 6v13L10 39a3 3 0 0 0 2.7 4.3h22.6A3 3 0 0 0 38 39L27 19V6"
+                  stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 31h18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="21" cy="36" r="2" fill="currentColor"/>
+            <circle cx="28" cy="34" r="1.5" fill="currentColor"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Hóa học THCS</h1>
+          <p>Học – hiểu – vận dụng qua ba mô-đun tương tác</p>
+        </div>
+      </div>
+      <span class="curriculum-badge">Chương trình GDPT 2018</span>
+    </div>
+  </header>
+
+  <nav class="tab-bar" aria-label="Chức năng chính">
+    <div class="container">
+      <div class="tabs" role="tablist" aria-label="Ba mô-đun học tập">
+        <button id="tab-balancer" class="tab is-active" type="button" role="tab"
+                aria-selected="true" aria-controls="panel-balancer" tabindex="0">
+          <span class="tab-index" aria-hidden="true">01</span>
+          <span class="tab-text">
+            <strong>Cân bằng phương trình</strong>
+            <small>Thuật toán đại số tuyến tính</small>
+          </span>
+        </button>
+
+        <button id="tab-lab" class="tab" type="button" role="tab"
+                aria-selected="false" aria-controls="panel-lab" tabindex="-1">
+          <span class="tab-index" aria-hidden="true">02</span>
+          <span class="tab-text">
+            <strong>Phòng thí nghiệm ảo 2D</strong>
+            <small>Mô phỏng hiện tượng trực quan</small>
+          </span>
+        </button>
+
+        <button id="tab-chain" class="tab" type="button" role="tab"
+                aria-selected="false" aria-controls="panel-chain" tabindex="-1">
+          <span class="tab-index" aria-hidden="true">03</span>
+          <span class="tab-text">
+            <strong>Chinh phục chuỗi phản ứng</strong>
+            <small>Luyện tập và thống kê lỗi sai</small>
+          </span>
+        </button>
+
+        <button id="tab-quest" class="tab" type="button" role="tab"
+                aria-selected="false" aria-controls="panel-quest" tabindex="-1">
+          <span class="tab-index" aria-hidden="true">04</span>
+          <span class="tab-text">
+            <strong>Quest & Bảng xếp hạng</strong>
+            <small>Điểm cao và tài khoản</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="container">
+    <!-- TAB 1: CÂN BẰNG PHƯƠNG TRÌNH -->
+    <section id="panel-balancer" class="panel" role="tabpanel"
+             aria-labelledby="tab-balancer" tabindex="0">
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Mô-đun 01</span>
+            <h2>Cân bằng phương trình hóa học</h2>
+            <p class="muted">
+              Nhập phương trình chưa cân bằng. Hệ thống sẽ tìm bộ hệ số nguyên
+              tối giản bằng phương pháp đại số tuyến tính.
+            </p>
+          </div>
+
+          <div class="balance-form">
+            <label for="equation-input">Phương trình cần cân bằng</label>
+            <textarea id="equation-input" name="equation" rows="3" spellcheck="false"
+                      aria-describedby="balance-hint"
+                      placeholder="Ví dụ: Fe + H2SO4 -&gt; Fe2(SO4)3 + SO2 + H2O"></textarea>
+            <p id="balance-hint" class="form-hint">
+              Dùng dấu <code>-&gt;</code>, <code>→</code> hoặc <code>=</code> để phân tách
+              hai vế. Có thể dùng ngoặc cho nhóm nguyên tử, ví dụ
+              <code>Fe2(SO4)3</code>.
+            </p>
+
+            <div class="example-row" aria-label="Ví dụ phương trình">
+              <span class="example-label">Ví dụ nhanh:</span>
+              <button class="example-chip" type="button"
+                      data-equation="Fe + H2SO4 -> Fe2(SO4)3 + SO2 + H2O">
+                Fe + H<sub>2</sub>SO<sub>4</sub>
+              </button>
+              <button class="example-chip" type="button"
+                      data-equation="CaCO3 -> CaO + CO2">Nung đá vôi</button>
+              <button class="example-chip" type="button"
+                      data-equation="Fe + O2 -> Fe3O4">Đốt sắt</button>
+              <button class="example-chip" type="button"
+                      data-equation="NaOH + CuSO4 -> Cu(OH)2 + Na2SO4">Kết tủa xanh</button>
+            </div>
+
+            <div class="form-actions">
+              <button id="balance-button" class="btn btn-primary" type="button">
+                Cân bằng phương trình
+              </button>
+              <button id="clear-button" class="btn btn-ghost" type="button">Xóa</button>
+            </div>
+            <div id="balance-message" class="form-message" role="alert" hidden></div>
+          </div>
+        </div>
+
+        <aside class="card result-card" aria-live="polite">
+          <span class="eyebrow">Kết quả</span>
+          <h3>Phương trình đã cân bằng</h3>
+          <div id="balance-result" class="result-empty">
+            <p>Chưa có kết quả</p>
+            <p class="muted">Phương trình cân bằng sẽ hiển thị tại đây.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: PHÒNG THÍ NGHIỆM ẢO 2D -->
+    <section id="panel-lab" class="panel" role="tabpanel"
+             aria-labelledby="tab-lab" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Mô-đun 02</span>
+            <h2>Phòng thí nghiệm ảo 2D</h2>
+            <p class="muted">
+              Chọn hai hóa chất trên giá, nhỏ vào cốc phản ứng rồi quan sát
+              đổi màu, kết tủa hoặc bong bóng khí.
+            </p>
+          </div>
+
+          <div class="lab-workbench">
+            <section class="lab-shelf" aria-labelledby="lab-shelf-title">
+              <div class="lab-shelf-head">
+                <h3 id="lab-shelf-title">Giá đựng hóa chất</h3>
+                <p class="muted">Bấm vào lọ để chọn, tối đa 2 chất.</p>
+              </div>
+              <div id="lab-shelf-grid" class="lab-shelf-grid"></div>
+              <div id="lab-suggestions" class="lab-suggestions" hidden>
+                <span class="lab-suggestions-label">Gợi ý cặp có phản ứng:</span>
+              </div>
+              <p id="lab-load-status" class="lab-load-status" role="status">
+                Đang tải dữ liệu hóa chất…
+              </p>
+            </section>
+
+            <figure class="lab-stage">
+              <canvas id="lab-canvas" width="720" height="420" role="img"
+                      aria-label="Cốc phản ứng trống, chưa có hóa chất.">
+                Trình duyệt không hỗ trợ Canvas nên không thể hiển thị mô phỏng.
+              </canvas>
+              <figcaption class="lab-caption">
+                Cốc phản ứng chính – quan sát màu dung dịch, kết tủa và bong bóng khí.
+              </figcaption>
+            </figure>
+
+            <div class="lab-controls">
+              <div class="lab-selection" aria-live="polite">
+                <span class="lab-selection-label">Đã chọn:</span>
+                <span id="lab-selection" class="lab-selection-chips">
+                  <span class="lab-selection-empty">chưa chọn chất nào</span>
+                </span>
+              </div>
+
+              <div class="form-actions">
+                <button id="lab-react-button" class="btn btn-primary" type="button">
+                  Nhỏ hóa chất / Tiến hành phản ứng
+                </button>
+                <button id="lab-reset-button" class="btn btn-ghost" type="button">
+                  Rửa ống nghiệm (Làm lại)
+                </button>
+              </div>
+
+              <div id="lab-message" class="form-message" role="alert" hidden></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card lab-panel" aria-live="polite">
+          <span class="eyebrow">Quan sát</span>
+          <h3>Quan sát hiện tượng &amp; Bản chất hóa học</h3>
+          <div id="lab-observation">
+            <div class="lab-empty">
+              <p>Chưa tiến hành phản ứng</p>
+              <p class="muted">
+                Chọn hai hóa chất ở giá đựng rồi bấm “Tiến hành phản ứng”
+                để xem hiện tượng và phương trình hóa học.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHINH PHỤC CHUỖI PHẢN ỨNG -->
+    <section id="panel-chain" class="panel" role="tabpanel"
+             aria-labelledby="tab-chain" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Mô-đun 03</span>
+            <h2>Chinh phục chuỗi phản ứng</h2>
+            <p class="muted">
+              Điền chất còn thiếu và điều kiện cho từng mắt xích, sau đó kiểm tra
+              để biết mình đang sai ở nhóm lỗi nào.
+            </p>
+          </div>
+
+          <div class="chain-toolbar">
+            <div id="chain-tabs" class="chain-tabs" role="group"
+                 aria-label="Chọn chuỗi phản ứng"></div>
+            <p id="chain-description" class="chain-desc"></p>
+          </div>
+
+          <div id="chain-board" class="chain-board" aria-label="Sơ đồ chuỗi phản ứng">
+            <p class="chain-loading">Đang tải chuỗi phản ứng…</p>
+          </div>
+          <p id="chain-load-status" class="lab-load-status" role="status">
+            Đang đọc dữ liệu chuỗi phản ứng…
+          </p>
+
+          <p class="chain-hint">
+            Ô có dấu <strong>?</strong> nhận công thức sản phẩm. Nếu viết cả phương
+            trình, hệ thống kiểm tra thêm phần cân bằng.
+          </p>
+
+          <fieldset id="chain-conditions" class="chain-conditions" hidden>
+            <legend>Điền điều kiện cho mỗi mắt xích</legend>
+            <div id="chain-condition-grid" class="chain-condition-grid"></div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button id="chain-check-button" class="btn btn-primary" type="button" disabled>
+              Kiểm tra bài làm
+            </button>
+            <button id="chain-reset-button" class="btn btn-ghost" type="button" disabled>
+              Làm lại chuỗi này
+            </button>
+          </div>
+
+          <div id="chain-message" class="form-message" role="alert" hidden></div>
+          <div id="chain-result" class="chain-result" aria-live="polite" hidden></div>
+        </div>
+
+        <aside class="card chain-stats-card" aria-labelledby="chain-stats-title">
+          <span class="eyebrow">Tiến độ</span>
+          <h3 id="chain-stats-title">Phân tích lỗ hổng kiến thức</h3>
+          <p id="chain-stats-summary" class="chain-stats-summary">
+            Chưa có dữ liệu luyện tập.
+          </p>
+          <div id="chain-stats" class="chain-stats"></div>
+          <p id="chain-storage-note" class="chain-storage-note">
+            Kết quả được lưu bằng localStorage trên máy này và không gửi đi đâu.
+          </p>
+          <button id="chain-export-button" class="btn btn-ghost chain-export"
+                  type="button" disabled>
+            Xuất kết quả luyện tập (.csv)
+          </button>
+        </aside>
+      </div>
+    </section>
+    <!-- TAB 4: QUEST & LEADERBOARD -->
+    <section id="panel-quest" class="panel" role="tabpanel"
+             aria-labelledby="tab-quest" tabindex="0" hidden>
+      <div class="panel-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="eyebrow">Mô-đun 04</span>
+            <h2>Quest & Bảng xếp hạng</h2>
+            <p class="muted">
+              Làm quest để nhận điểm, liên kết Gmail để lưu kỷ lục, xem bảng xếp hạng theo bộ lọc.
+            </p>
+          </div>
+
+          <div class="quest-account">
+            <h3>Tài khoản</h3>
+            <p id="quest-account-status" class="muted">Chưa đăng nhập (chế độ khách).</p>
+            <div class="form-actions">
+              <input id="quest-guest-name" type="text" placeholder="Tên hiển thị (khách)" />
+              <button id="quest-guest-button" class="btn btn-ghost" type="button">Dùng chế độ khách</button>
+              <button id="quest-gmail-button" class="btn btn-primary" type="button">Liên kết Gmail</button>
+            </div>
+          </div>
+
+          <div class="quest-list" id="quest-list"></div>
+        </div>
+
+        <aside class="card quest-leaderboard-card" aria-live="polite">
+          <span class="eyebrow">Bảng xếp hạng</span>
+          <h3>Điểm cao nhất</h3>
+          <div class="quest-filter">
+            <label for="quest-filter">Lọc theo loại:</label>
+            <select id="quest-filter">
+              <option value="all">Tất cả</option>
+              <option value="balancer">Cân bằng phương trình</option>
+              <option value="lab">Phòng thí nghiệm</option>
+              <option value="chain">Chuỗi phản ứng</option>
+              <option value="mass">Lấy khối lượng</option>
+            </select>
+          </div>
+          <div id="quest-leaderboard" class="quest-leaderboard"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Học liệu tương tác môn Hóa học THCS</span>
+      <span>Dữ liệu minh họa – Chương trình GDPT 2018</span>
+    </div>
+  </footer>
+
+  <script src="js/parser.js"></script>
+  <script src="js/balancer.js"></script>
+  <script src="js/virtual_lab.js"></script>
+  <script src="js/chain_quiz.js"></script>
+  <script src="js/quest.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

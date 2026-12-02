@@ -1,0 +1,50 @@
+{
+  "reactions": [
+    { "id": "rx-01", "equation": "CaCO3 -> CaO + CO2", "condition": "Nung ở nhiệt độ cao", "phenomenon": "Đá vôi phân hủy, khí CO2 thoát ra.", "type": "Phân hủy" },
+    { "id": "rx-02", "equation": "CaO + H2O -> Ca(OH)2", "condition": "Ở nhiệt độ thường", "phenomenon": "Vôi sống tan mạnh trong nước và tỏa nhiệt, tạo thành vôi tôi.", "type": "Hóa hợp" },
+    { "id": "rx-03", "equation": "CO2 + Ca(OH)2 -> CaCO3 + H2O", "condition": "Sục khí CO2 vào nước vôi trong", "phenomenon": "Nước vôi trong bị vẩn đục do tạo kết tủa trắng CaCO3.", "type": "Trao đổi" },
+    { "id": "rx-04", "equation": "NaOH + CuSO4 -> Cu(OH)2 + Na2SO4", "condition": "Trộn hai dung dịch", "phenomenon": "Tạo kết tủa xanh lam Cu(OH)2.", "type": "Trao đổi" },
+    { "id": "rx-05", "equation": "Fe + O2 -> Fe3O4", "condition": "Đốt nóng", "phenomenon": "Sắt cháy sáng, tạo chất rắn đen Fe3O4.", "type": "Hóa hợp" },
+    { "id": "rx-06", "equation": "Fe + H2SO4 -> Fe2(SO4)3 + SO2 + H2O", "condition": "Axit đặc nóng", "phenomenon": "Sắt tan, khí SO2 thoát ra, dung dịch vàng.", "type": "Oxi hóa - khử" },
+    { "id": "rx-07", "equation": "Zn + HCl -> ZnCl2 + H2", "condition": "Ở nhiệt độ thường", "phenomenon": "Kẽm tan, khí hiđro thoát ra thành bong bóng.", "type": "Thế" },
+    { "id": "rx-08", "equation": "AgNO3 + NaCl -> AgCl + NaNO3", "condition": "Trộn hai dung dịch", "phenomenon": "Tạo kết tủa trắng AgCl.", "type": "Trao đổi" },
+    { "id": "rx-09", "equation": "BaCl2 + Na2SO4 -> BaSO4 + 2NaCl", "condition": "Trộn hai dung dịch", "phenomenon": "Tạo kết tủa trắng BaSO4 không tan.", "type": "Trao đổi" },
+    { "id": "rx-10", "equation": "Mg + O2 -> MgO", "condition": "Đốt cháy", "phenomenon": "Magiê cháy sáng trắng, tạo bột trắng MgO.", "type": "Hóa hợp" },
+    { "id": "rx-11", "equation": "Cu + O2 -> CuO", "condition": "Đun nóng", "phenomenon": "Đồng đỏ chuyển thành oxit đồng đen.", "type": "Hóa hợp" },
+    { "id": "rx-12", "equation": "2HCl + CaCO3 -> CaCl2 + CO2 + H2O", "condition": "Cho axit vào đá vôi", "phenomenon": "Bọt khí CO2 thoát ra, đá vôi tan.", "type": "Trao đổi" },
+    { "id": "rx-13", "equation": "Na2CO3 + HCl -> NaCl + CO2 + H2O", "condition": "Cho axit vào soda", "phenomenon": "Sủi bọt khí CO2.", "type": "Trao đổi" },
+    { "id": "rx-14", "equation": "Ca(OH)2 + CO2 -> CaCO3 + H2O", "condition": "Sục khí CO2", "phenomenon": "Nước vôi trong vẩn đục.", "type": "Hóa hợp" },
+    { "id": "rx-15", "equation": "Fe2O3 + 3CO -> 2Fe + 3CO2", "condition": "Nung trong lò cao", "phenomenon": "Quặng sắt bị khử thành sắt.", "type": "Khử" }
+  ],
+  "chains": [
+    {
+      "id": "chain-01",
+      "title": "Vòng chuyển hóa của canxi",
+      "description": "Từ đá vôi đi qua vôi sống, vôi tôi rồi trở lại đá vôi.",
+      "steps": [
+        { "from": "CaCO3", "to": "CaO", "reactionId": "rx-01", "condition": "Nhiệt độ cao" },
+        { "from": "CaO", "to": "Ca(OH)2", "reactionId": "rx-02", "condition": "Hòa tan trong nước" },
+        { "from": "Ca(OH)2", "to": "CaCO3", "reactionId": "rx-03", "condition": "Sục khí CO2" }
+      ]
+    },
+    {
+      "id": "chain-02",
+      "title": "Nhận biết khí cacbon đioxit",
+      "description": "Dùng nước vôi trong để nhận biết CO2, sau đó nung kết tủa.",
+      "steps": [
+        { "from": "CO2", "to": "CaCO3", "reactionId": "rx-03", "condition": "Nước vôi trong" },
+        { "from": "CaCO3", "to": "CaO", "reactionId": "rx-01", "condition": "Nhiệt độ cao" },
+        { "from": "CaO", "to": "Ca(OH)2", "reactionId": "rx-02", "condition": "Hòa tan trong nước" }
+      ]
+    },
+    {
+      "id": "chain-03",
+      "title": "Chuỗi sắt - lưu huỳnh",
+      "description": "Sắt tác dụng với axit sunfuric và oxi.",
+      "steps": [
+        { "from": "Fe", "to": "Fe3O4", "reactionId": "rx-05", "condition": "Đốt nóng" },
+        { "from": "Fe", "to": "Fe2(SO4)3", "reactionId": "rx-06", "condition": "Axit đặc nóng" }
+      ]
+    }
+  ]
+}
